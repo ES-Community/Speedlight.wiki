@@ -12,6 +12,8 @@ const MID_test = new Middleware('test');
 
 ### Middleware scope definition with Proxy (**idea**) or fallback with getter/setter
 
+> Other words : context,vars
+
 ```js
 MID_test.scope = {
     a: 5
