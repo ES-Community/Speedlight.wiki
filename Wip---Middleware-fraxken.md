@@ -7,12 +7,12 @@
 ### Explicit middleware declaration 
 
 ```js
-const MID_test = new Middleware('test');
+const MID_test = new Speedlight.Middleware('test');
 ```
 
-### Middleware scope definition with Proxy (**idea**) or fallback with getter/setter
+### Middleware context definition with Proxy (**idea**) or fallback with getter/setter
 
-> Other words : context,vars
+> Words : scope,context,vars
 
 ```js
 MID_test.context = {
@@ -29,19 +29,22 @@ console.log(MID_test.context); // a: 5, b: 10
 ### Context is a package / class 
 
 ```js
-MID_test.scope.freeze(); 
-MID_test.scope.cache(); 
+MID_test.context.freeze(); 
+MID_test.context.cache(); 
 ```
 
 ### Use package
 
 ```js
+class Router extends Speedlight.Package {
+    constructor() {
+        super();
+    }
+}
 const RouterPKG = new Router('name'); 
 RouterPKG.get(....);
 
 MID_test.use(RouterPKG);
-// Scope is a package
-Middleware.use(scopePackage);
 ```
 
 ## Static
@@ -49,5 +52,5 @@ Middleware.use(scopePackage);
 Get all Middleware
 
 ```js
-console.log(Middleware.list) // [ {Middleware Object 'test'} ] 
+console.log(Speedlight.Middleware.list) // [ {Middleware Object 'test'} ] 
 ```
