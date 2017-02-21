@@ -15,18 +15,18 @@ const MID_test = new Middleware('test');
 > Other words : context,vars
 
 ```js
-MID_test.scope = {
+MID_test.context = {
     a: 5
 };
-// MID_test.scope.set('a',5);
-MID_test.scope = {
+// MID_test.context.set('a',5);
+MID_test.context = {
     b: 10
 }; 
-// MID_test.scope.set('b',10);
-console.log(MID_test.scope); // a: 5, b: 10
+// MID_test.context.set('b',10);
+console.log(MID_test.context); // a: 5, b: 10
 ``` 
 
-### Scope can be a class, some cool examples : 
+### Context is a package / class 
 
 ```js
 MID_test.scope.freeze(); 
@@ -36,9 +36,12 @@ MID_test.scope.cache();
 ### Use package
 
 ```js
-MID_test.use(package)
+const RouterPKG = new Router('name'); 
+RouterPKG.get(....);
+
+MID_test.use(RouterPKG);
 // Scope is a package
-Middleware.use(scopePackage)
+Middleware.use(scopePackage);
 ```
 
 ## Static
