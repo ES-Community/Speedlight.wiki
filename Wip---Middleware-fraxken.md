@@ -33,10 +33,12 @@ MID_test.scope.freeze();
 MID_test.scope.cache(); 
 ```
 
-### Use bundle 
+### Use package
 
 ```js
-MID_test.use(BundleObject)
+MID_test.use(package)
+// Scope is a package
+Middleware.use(scopePackage)
 ```
 
 ## Static
