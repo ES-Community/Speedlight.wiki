@@ -90,17 +90,18 @@ FiberTest.connect(RouterPKG);
 
 ```js
 const speedlight = require('speedlight');
-const app = speedlight();
+const server = speedlight.Server();
 
 // Prototype use...
-app.use(async function(data,next){
+serveruse(async function(data,next){
      data.body = 'Hello World';
      await next();
 });
 
-app.loadNetwork( path.join( __dirname , 'routers' ) )
+server.loadNetwork( path.join( __dirname , 'routers' ) )
 .then( _ => {
-    app.fork({ nbFork: 3, port: 3000 });
+    server.fork({ nbFork: 3, port: 3000 });
+    //server.listen(3000);
 })
 .catch( err => {
     console.log(err);
