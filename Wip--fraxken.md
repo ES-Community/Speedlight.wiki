@@ -93,7 +93,7 @@ const speedlight = require('speedlight');
 const server = speedlight.Server();
 
 // Prototype use...
-serveruse(async function(data,next){
+server.use(async function(data,next){
      data.body = 'Hello World';
      await next();
 });
