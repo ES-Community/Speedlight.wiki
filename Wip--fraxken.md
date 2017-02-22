@@ -2,6 +2,14 @@
 
 > Author: **fraxken** 
 
+The framework is composed with three major components : 
+
+- Core ( With a default root Fiber )
+- Fiber ( Kind of middleware/router )
+- Package ( Packages can be connected only with Fiber ).
+
+All components can be loaded at the core level with their name.
+
 ## Self instance
 
 ### Explicit middleware (Fiber) declaration 
