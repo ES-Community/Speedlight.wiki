@@ -74,6 +74,7 @@ RouterPKG.get('/usersList',async function(data,next) {
 });
 
 FiberTest.connect(RouterPKG);
+// OR RouterPKG.connect(FiberTest) or Fiber string name
 // localhost/test/usersList
 ```
 
