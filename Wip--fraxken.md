@@ -1,0 +1,105 @@
+# Wip fraxken
+
+> Author: **fraxken** 
+
+## Self instance
+
+### Explicit middleware (Fiber) declaration 
+
+Fiber are kind of Middleware / Router at the same time. If a Fiber have no parent this one is directly linked at root. Each fiber name represent an url.
+
+```js
+const FiberTest = new Speedlight.Fiber('test');
+// localhost/test
+// OR Declare with a object
+const FiberBar = new Speedlight.Fiber({ name: 'bar', parent: 'test', inherit: false });
+// localhost/test/bar
+```
+
+### Middleware context definition with Proxy (**idea**) or fallback with getter/setter
+
+The context is all variables and objets attached to a Fiber (AKA Middleware). Variables can be herited between fiber (or not) it's depending on the configuration.
+
+> Words : context,vars,data
+
+```js
+FiberTest.context = {
+    a: 5
+};
+// FiberTest.context.set('a',5);
+FiberTest.context = {
+    b: 10
+}; 
+// FiberTest.context.set('b',10);
+console.log(FiberTest.context); // a: 5, b: 10
+``` 
+
+### Data is a package / class 
+
+The default Fiber class use the package "Data".
+
+```js
+const Speedlight = require('speedlight');
+
+class Fiber extends eventEmitter {
+     constructor() {
+         super();
+         this.connect(Speedlight.Data); 
+     }
+     
+     connect(PKG) {
+         if(PKG instanceof Speedlight.Package) {
+             ...
+         }
+     }
+}
+
+// ETC...
+FiberTest.data.freeze(); 
+```
+
+### Use package
+
+> Other words can be used like : Connector,Switch etc..
+
+```js
+class Router extends Speedlight.Package {
+    constructor() {
+        super();
+    }
+}
+const RouterPKG = new Router('name'); 
+RouterPKG.get(....);
+
+FiberTest.connect(RouterPKG);
+```
+
+### Core 
+
+```js
+const speedlight = require('speedlight');
+const app = speedlight();
+
+// Prototype use...
+app.use(async function(data,next){
+     data.body = 'Hello World';
+     await next();
+});
+
+app.loadNetwork( path.join( __dirname , 'routers' ) )
+.then( _ => {
+    app.listen(3000);
+})
+.catch( err => {
+    console.log(err);
+});
+
+```
+
+## Static
+
+Get all Fibers (Maybe list or three).
+
+```js
+console.log(Speedlight.Fiber.three) // [ {Middleware Object 'test'} ] 
+```
