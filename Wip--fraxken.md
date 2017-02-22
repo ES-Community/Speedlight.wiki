@@ -16,22 +16,22 @@ const FiberBar = new Speedlight.Fiber({ name: 'bar', parent: 'test', inherit: fa
 // localhost/test/bar
 ```
 
-### Middleware context definition with Proxy (**idea**) or fallback with getter/setter
+### Middleware data definition with Proxy (**idea**) or fallback with getter/setter
 
-The context is all variables and objets attached to a Fiber (AKA Middleware). Variables can be herited between fiber (or not) it's depending on the configuration.
+The context (data) is all variables and objets attached to a Fiber (AKA Middleware). Variables can be herited between fiber (or not) it's depending on the configuration.
 
 > Words : context,vars,data
 
 ```js
-FiberTest.context = {
+FiberTest.data = {
     a: 5
 };
-// FiberTest.context.set('a',5);
-FiberTest.context = {
+// FiberTest.data.set('a',5);
+FiberTest.data = {
     b: 10
 }; 
-// FiberTest.context.set('b',10);
-console.log(FiberTest.context); // a: 5, b: 10
+// FiberTest.data.set('b',10);
+console.log(FiberTest.data); // a: 5, b: 10
 ``` 
 
 ### Data is a package / class 
@@ -69,9 +69,12 @@ class Router extends Speedlight.Package {
     }
 }
 const RouterPKG = new Router('name'); 
-RouterPKG.get(....);
+RouterPKG.get('/usersList',async function(data,next) {
+    ...
+});
 
 FiberTest.connect(RouterPKG);
+// localhost/test/usersList
 ```
 
 ### Core 
@@ -88,7 +91,7 @@ app.use(async function(data,next){
 
 app.loadNetwork( path.join( __dirname , 'routers' ) )
 .then( _ => {
-    app.listen(3000);
+    app.fork({ nbFork: 3, port: 3000 });
 })
 .catch( err => {
     console.log(err);
@@ -101,5 +104,5 @@ app.loadNetwork( path.join( __dirname , 'routers' ) )
 Get all Fibers (Maybe list or three).
 
 ```js
-console.log(Speedlight.Fiber.three) // [ {Middleware Object 'test'} ] 
+console.log(Speedlight.Fiber.three) // [ {Fiber Object 'test'} ] 
 ```
