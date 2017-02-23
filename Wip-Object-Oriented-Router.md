@@ -5,7 +5,9 @@ Class Router
 ```js
 class MyRouter extends speedlight.MVCRouter {
      constructor() {
-          super({name : "test"})
+          super({name : "test"});
+          const route1 = this.registerRoute('/user/:id',this.getUsers);
+          route1.firewalls([FirewallObject]);
      }
 
      getUsers(id) {
@@ -14,4 +16,5 @@ class MyRouter extends speedlight.MVCRouter {
 }
 // localhost/test/getUsers/10
 // -> 10
+// or localhost/test/user/10
 ```
