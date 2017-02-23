@@ -86,6 +86,8 @@ FiberTest.connect(RouterPKG);
 // localhost/test/usersList
 ```
 
+> Package using another package ?
+
 ### Core 
 
 ```js
